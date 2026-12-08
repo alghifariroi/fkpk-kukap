@@ -456,7 +456,7 @@ tfoot td{font-weight:700;border-bottom:0;background:#f8faff}
 <!-- ================= KONFIGURASI (ubah bagian ini saja) ================= -->
 <script>
 /* URL Web App Apps Script, diakhiri /exec. Website publik (index.html) ikut memakai URL ini. */
-var API_URL = 'https://script.google.com/macros/s/AKfycbwDCQGI54QoTbnDDtnwPwkgZLMNlznbPknxp_UyGQQlttwFeBT5gzRv06V54lNjpdQL/exec';
+var API_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT/exec';
 </script>
 <!-- ================= KODE DASHBOARD (tidak perlu diubah) ================= -->
 <script>
@@ -504,7 +504,7 @@ function loading(on) { loadCount += on ? 1 : -1; if (loadCount < 0) loadCount = 
    ========================================================= */
 function call(fn, args) {
   if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL) || API_URL.indexOf('GANTI_DENGAN') >= 0) {
-    return Promise.reject(new Error('Alamat API belum diisi. Buka dashboard/index.html lalu isi API_URL dengan URL Web App (/exec).'));
+    return Promise.reject(new Error('Alamat API belum diisi. Buka dashboard.html lalu isi API_URL dengan URL Web App (/exec).'));
   }
   return fetch(API_URL, {
     method: 'POST',
@@ -515,13 +515,26 @@ function call(fn, args) {
     if (!r.ok) throw new Error('Server tidak merespons (' + r.status + '). Coba lagi.');
     return r.json();
   }, function () {
-    throw new Error('Tidak dapat terhubung ke server. Periksa koneksi internet.');
+    return diagnosaKoneksi();
   }).then(function (j) {
     if (j && j.ok) return j.data;
     var m = cleanMsg((j && j.error) || 'Terjadi kesalahan.');
     if (m.indexOf('SESI_HABIS') >= 0) { sesiHabis(); }
     else if (m.indexOf('HARUS_GANTI_PASSWORD') >= 0) { show('gantipw'); }
     throw new Error(m);
+  });
+}
+/* Bila permintaan gagal di tingkat jaringan, cari tahu penyebabnya agar pesannya jelas. */
+function diagnosaKoneksi() {
+  var id = API_URL.replace(/^.*\/s\//, '').replace(/\/exec$/, ''), ringkas = id.slice(0, 6) + '...' + id.slice(-6);
+  if (navigator.onLine === false) return Promise.reject(new Error('Perangkat sedang offline. Periksa koneksi internet.'));
+  return fetch(API_URL + '?api=publik&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+    throw new Error(j && j.ok
+      ? 'Server aktif, tetapi permintaan dari dashboard diblokir browser. Coba jendela penyamaran (incognito) atau browser lain, dan matikan ekstensi pemblokir iklan/privasi untuk situs ini.'
+      : 'Server merespons tidak normal. Buat versi deployment baru di Apps Script lalu coba lagi.');
+  }, function (e) {
+    if (e && /Server (aktif|merespons)/.test(e.message)) throw e;
+    throw new Error('Browser tidak bisa menghubungi URL API (' + ringkas + '). Pastikan API_URL di dashboard.html sama persis dengan URL di Kelola deployment, simpan (commit) di GitHub, lalu muat ulang halaman dengan Ctrl+Shift+R.');
   });
 }
 function api(fn) { return call(fn, [S.token].concat([].slice.call(arguments, 1))); }
