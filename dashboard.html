@@ -370,6 +370,21 @@ tfoot td{font-weight:700;border-bottom:0;background:#f8faff}
 .pp-st{font-weight:700}.pp-st.pp-hadir{color:var(--navy)}.pp-st.pp-izin{color:#2f7dd1}.pp-st.pp-sakit{color:#b7791f}.pp-st.pp-alpa{color:var(--merah)}.pp-st:not([class*="pp-h"]):not([class*="pp-i"]):not([class*="pp-s"]):not([class*="pp-a"]){color:var(--ink3);font-weight:500}
 .pp-doc .ttd{break-inside:avoid;page-break-inside:avoid}
 @media print{.pp-tbl th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pp-tbl tr{break-inside:avoid}}
+
+/* surat pernyataan anggota */
+.sp-doc{max-width:860px;font-size:13px;line-height:1.45}
+.sp-doc>p{margin:6px 0}
+.sp-doc .kop{margin-bottom:10px;padding-bottom:8px}.sp-doc .rep-title{margin-bottom:10px}
+.sp-id{display:grid;grid-template-columns:1fr 96px;gap:16px;align-items:start}
+.sp-id .ntl-id{margin:0;font-size:13px}.sp-id .ntl-id td{padding:1px 8px 1px 0}.sp-id .ntl-id td:first-child{min-width:170px}
+.sp-line{display:inline-block;min-width:220px;border-bottom:1px dotted #555;height:1em;vertical-align:baseline}
+.sp-foto{width:90px;height:120px;border:1px dashed #999;display:grid;place-items:center;text-align:center;font-size:11px;color:#888;line-height:1.4}
+.sp-poin{margin:2px 0 4px;padding-left:22px;text-align:justify}.sp-poin li{margin:0}
+.sp-ttd{margin-top:10px!important;font-size:13px}.sp-ttd .sp{height:50px!important}.sp-ttd p{margin:0}
+.sp-ketua{grid-template-columns:1fr!important;margin-top:4px!important}
+.sp-doc .ttd,.sp-poin{break-inside:avoid;page-break-inside:avoid}
+.kt-av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#dfe6f3 center/cover;color:#8395b8}.kt-av svg{width:22px;height:22px}
+.fld.chk{flex-direction:row;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -655,7 +670,7 @@ function moneyInput(name, value, attrs) {
 }
 
 /** Baca berkas: foto dikecilkan ke maks. maxDim px (JPEG), PDF dibaca apa adanya. */
-function readFile(file, maxDim, onlyImage) {
+function readFile(file, maxDim, onlyImage, square) {
   return new Promise(function (resolve, reject) {
     if (!file) return resolve(null);
     var isPdf = file.type === 'application/pdf';
@@ -672,11 +687,18 @@ function readFile(file, maxDim, onlyImage) {
     var url = URL.createObjectURL(file);
     var img = new Image();
     img.onload = function () {
-      var s = Math.min(1, maxDim / Math.max(img.width, img.height));
-      var c = document.createElement('canvas');
-      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-      var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
-      ctx.drawImage(img, 0, 0, c.width, c.height);
+      var c = document.createElement('canvas'), ctx = c.getContext('2d');
+      if (square) {
+        /* potong persegi: tengah mendatar, agak ke atas untuk foto tegak agar wajah tidak terpotong */
+        var side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = (img.height - side) * 0.3, out = Math.min(maxDim, side);
+        c.width = c.height = Math.round(out); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, c.width, c.height);
+      } else {
+        var s = Math.min(1, maxDim / Math.max(img.width, img.height));
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+      }
       URL.revokeObjectURL(url);
       var data = c.toDataURL('image/jpeg', 0.82);
       resolve({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', base64: data.split(',')[1] });
@@ -744,7 +766,7 @@ function aksiLabel(a) {
   var m = { TAMBAH_ANGGOTA: 'menambah anggota', UBAH_ANGGOTA: 'mengubah data anggota', PRESENSI: 'mencatat presensi', CATAT_KAS: 'mencatat kas', CATAT: 'mencatat transaksi',
     BATALKAN: 'membatalkan transaksi', TAMBAH_PERTEMUAN: 'membuat pertemuan', UBAH_PERTEMUAN: 'mengubah pertemuan', SIMPAN_KEGIATAN: 'menyimpan kegiatan', SIMPAN_BERITA: 'menyimpan berita',
     SIMPAN_GALERI: 'menambah galeri', PENDAFTARAN_ONLINE: 'mendaftar sebagai anggota', TERIMA_PENDAFTARAN: 'menerima pendaftar', TOLAK_PENDAFTARAN: 'menolak pendaftar',
-    UBAH_PENGATURAN: 'mengubah pengaturan', TAMBAH_NOTULEN: 'membuat notulen', UBAH_NOTULEN: 'mengubah notulen', HAPUS_NOTULEN: 'menghapus notulen', BACKUP: 'membuat backup', SIMPAN_PENGURUS: 'mengubah struktur pengurus' };
+    UBAH_PENGATURAN: 'mengubah pengaturan', TAMBAH_NOTULEN: 'membuat notulen', UBAH_NOTULEN: 'mengubah notulen', HAPUS_NOTULEN: 'menghapus notulen', BACKUP: 'membuat backup', SIMPAN_KETUA: 'menyimpan data ketua terdahulu', HAPUS_KETUA: 'menghapus data ketua terdahulu', SIMPAN_PENGURUS: 'mengubah struktur pengurus' };
   return m[a] || a.toLowerCase().replace(/_/g, ' ');
 }
 
@@ -1034,12 +1056,45 @@ function hapusAnggota(a) {
   }).catch(function (e) { toast(cleanMsg(e), 'err'); });
 }
 
+/* Surat pernyataan kesediaan menjadi anggota (dicetak setelah pendaftaran diterima) */
+var POIN_PERNYATAAN = [
+  'Bersedia menjadi anggota Forum Komunikasi Pemuda Kukap (FKPK) atas kemauan sendiri dan tanpa paksaan dari pihak mana pun.',
+  'Mematuhi Anggaran Dasar dan Anggaran Rumah Tangga, peraturan, serta keputusan musyawarah organisasi.',
+  'Aktif mengikuti pertemuan rutin dan kegiatan organisasi, serta memberi kabar kepada pengurus apabila berhalangan hadir.',
+  'Membayar kas anggota sesuai ketentuan yang disepakati bersama.',
+  'Menjaga nama baik organisasi serta menjunjung tinggi silaturahmi dan kerukunan tanpa membedakan suku, agama, maupun latar belakang.',
+  'Menjauhi perbuatan yang melanggar hukum dan norma masyarakat, antara lain minuman keras, narkoba, perjudian, dan perkelahian.',
+  'Tidak menggunakan organisasi untuk kepentingan pribadi, golongan, maupun politik praktis.',
+  'Bersedia menerima teguran dan sanksi sesuai keputusan musyawarah organisasi apabila melanggar pernyataan ini.',
+  'Menyatakan bahwa data diri yang saya berikan adalah benar dan bersedia data tersebut digunakan untuk keperluan administrasi organisasi.'
+];
+function docPernyataan(a) {
+  var o = S.init.org, garis = '<span class="sp-line"></span>';
+  var isi = function (v) { return v ? esc(v) : garis; };
+  var data = [
+    ['Nama lengkap', isi(a.nama)], ['Nomor anggota', isi(a.id)], ['Jenis kelamin', a.jk ? jkLabel(a.jk) : garis],
+    ['Tempat, tanggal lahir', garis + (a.lahir ? ', ' + tglPanjang(a.lahir) : '')], ['Alamat', isi([a.alamat, a.dusun ? 'Dusun ' + a.dusun : '', a.rt ? 'RT ' + a.rt : ''].filter(Boolean).join(', '))],
+    ['Nomor HP', isi(a.hp)], ['Pekerjaan / sekolah', isi(a.pekerjaan)], ['Nama orang tua / wali', isi(a.ortu)], ['Nomor HP orang tua / wali', isi(a.hpOrtu)]
+  ];
+  return '<div class="report sp-doc">' + kop(o, 'Surat Pernyataan', 'Kesediaan Menjadi Anggota') +
+    '<p>Yang bertanda tangan di bawah ini:</p>' +
+    '<div class="sp-id"><table class="ntl-id"><tbody>' + data.map(function (r) { return '<tr><td>' + r[0] + '</td><td>:</td><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>' +
+    '<div class="sp-foto">Pas foto<br>3 × 4</div></div>' +
+    '<p>dengan ini menyatakan bahwa saya:</p><ol class="sp-poin">' + POIN_PERNYATAAN.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+    '<p>Demikian surat pernyataan ini saya buat dengan sadar dan penuh tanggung jawab untuk dipergunakan sebagaimana mestinya.</p>' +
+    '<div class="ttd sp-ttd"><div><p>&nbsp;<br>Mengetahui,<br>Orang Tua / Wali</p><div class="sp"></div><b>' + (a.ortu ? esc(a.ortu) : '(................................................)') + '</b></div>' +
+      '<div><p>Kukap, ' + (a.bergabung ? tglPanjang(a.bergabung) : '.................... 20....') + '<br><br>Yang membuat pernyataan,</p><div class="sp"></div><b>' + esc(a.nama) + '</b></div></div>' +
+    '<div class="ttd sp-ttd sp-ketua"><div><p>Menyetujui,<br>Ketua ' + esc(o.singkatan || 'FKPK') + '</p><div class="sp"></div><b>' + (o.ketua ? esc(o.ketua) : '(................................................)') + '</b></div></div>' +
+    '</div>';
+}
+function cetakPernyataan(a) { printHtml(docPernyataan(a), 'Surat Pernyataan ' + a.nama); }
+
 function lihatAnggota(a) {
   modal({ title: a.nama, wide: true, body: '<dl class="kv"><dt>ID Anggota</dt><dd>' + esc(a.id) + '</dd><dt>Jenis kelamin</dt><dd>' + jkLabel(a.jk) + '</dd>' +
     (hak('pribadi') ? '<dt>Tanggal lahir</dt><dd>' + (a.lahir ? tglPanjang(a.lahir) : '-') + '</dd><dt>Nomor HP</dt><dd>' + esc(a.hp || '-') + (a.hp ? ' &middot; <a target="_blank" rel="noopener" href="https://wa.me/' + esc(a.hp.replace(/^0/, '62').replace(/[^\d]/g, '')) + '">WhatsApp</a>' : '') + '</dd><dt>Alamat</dt><dd>' + esc(a.alamat || '-') + '</dd>' : '') +
     '<dt>Dusun / RT</dt><dd>' + esc(a.dusun || '-') + (a.rt ? ' / RT ' + esc(a.rt) : '') + '</dd><dt>Pekerjaan</dt><dd>' + esc(a.pekerjaan || '-') + '</dd><dt>Jabatan</dt><dd>' + esc(a.jabatan || 'Anggota') + '</dd>' +
     '<dt>Bergabung</dt><dd>' + (a.bergabung ? tglPanjang(a.bergabung) : '-') + '</dd><dt>Status</dt><dd>' + esc(a.status) + '</dd><dt>Keterangan</dt><dd>' + esc(a.keterangan || '-') + '</dd></dl>',
-    buttons: [{ label: 'Tutup', cls: 'btn-ghost' }] });
+    buttons: [{ label: 'Tutup', cls: 'btn-ghost' }].concat(hak('pribadi') ? [{ label: 'Cetak Surat Pernyataan', cls: 'btn-primary', onClick: function () { cetakPernyataan(a); return false; } }] : []) });
 }
 
 function formAnggota(a) {
@@ -1083,7 +1138,14 @@ function vPendaftaran(box) {
     function proses(id, aksi) {
       var p = list.filter(function (x) { return x.id === id; })[0];
       confirmDialog(aksi === 'terima' ? 'Terima ' + p.nama + '?' : 'Tolak ' + p.nama + '?', aksi === 'terima' ? '<p>Data pendaftar dipindahkan ke daftar anggota aktif dengan tanggal bergabung hari ini.</p>' : '<p>Pendaftaran ditandai ditolak dan tidak masuk daftar anggota.</p>', aksi === 'terima' ? 'Terima' : 'Tolak', aksi !== 'terima')
-        .then(function (ok) { if (!ok) return; loading(true); api('apiProsesPendaftaran', id, aksi).then(function () { loading(false); toast(aksi === 'terima' ? 'Pendaftar diterima sebagai anggota.' : 'Pendaftaran ditolak.'); return refreshInit(); }).then(function () { go('anggota', 'pendaftaran'); }).catch(function (e) { loading(false); toast(cleanMsg(e), true); }); });
+        .then(function (ok) { if (!ok) return; loading(true); api('apiProsesPendaftaran', id, aksi).then(function (idA) { loading(false); toast(aksi === 'terima' ? 'Pendaftar diterima sebagai anggota.' : 'Pendaftaran ditolak.'); return refreshInit().then(function () { return aksi === 'terima' ? idA : null; }); }).then(function (idA) {
+          go('anggota', 'pendaftaran');
+          if (!idA || !hak('pribadi')) return;
+          return api('apiDaftarAnggota').then(function (l) {
+            var a = l.filter(function (x) { return x.id === idA; })[0]; if (!a) return;
+            return confirmDialog('Surat pernyataan', '<b>' + esc(a.nama) + '</b> sudah menjadi anggota dengan nomor <b>' + esc(a.id) + '</b>. Cetak surat pernyataan kesediaan menjadi anggota sekarang? Surat ini juga bisa dicetak kapan saja dari detail anggota.', 'Cetak').then(function (ok2) { if (ok2) cetakPernyataan(a); });
+          });
+        }).catch(function (e) { loading(false); toast(cleanMsg(e), true); }); });
     }
     $$('[data-ok]', box).forEach(function (b) { b.onclick = function () { proses(b.dataset.ok, 'terima'); }; });
     $$('[data-no]', box).forEach(function (b) { b.onclick = function () { proses(b.dataset.no, 'tolak'); }; });
@@ -1845,12 +1907,13 @@ var LABEL_SET = {
 
 function vOrganisasi(view, param) {
   crumb('Pengaturan Organisasi');
-  var tabs = [['profil', 'Profil & Website'], ['pengurus', 'Struktur Pengurus'], ['keuangan', 'Kas & Pembukuan'], ['kategori', 'Kategori'], ['backup', 'Backup Data']];
+  var tabs = [['profil', 'Profil & Website'], ['pengurus', 'Struktur Pengurus'], ['ketua', 'Ketua Terdahulu'], ['keuangan', 'Kas & Pembukuan'], ['kategori', 'Kategori'], ['backup', 'Backup Data']];
   var tab = tabs.some(function (t) { return t[0] === param; }) ? param : 'profil';
   view.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><div id="set"></div>';
   $$('.tabs button', view).forEach(function (b) { b.onclick = function () { go('organisasi', b.dataset.t); }; });
   var box = $('#set');
   if (tab === 'pengurus') return setPengurus(box);
+  if (tab === 'ketua') return setKetua(box);
   if (tab === 'backup') return setBackup(box);
   return api('apiPengaturan').then(function (p) {
     if (tab === 'kategori') return setKategori(box, p);
@@ -1882,6 +1945,45 @@ function vOrganisasi(view, param) {
       api('apiSimpanPengaturan', d).then(function (ch) { loading(false); $('.form-err', f).textContent = ''; toast(ch.length ? 'Pengaturan tersimpan.' : 'Tidak ada perubahan.'); return refreshInit(); })
         .catch(function (e2) { loading(false); $('.form-err', f).textContent = cleanMsg(e2); });
     };
+  });
+}
+
+var ROMAWI = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
+function setKetua(box) {
+  return api('apiDaftarKetua').then(function (L) {
+    var bisa = hak('konten');
+    box.innerHTML = '<div class="card" style="max-width:900px"><div class="card-h"><h3>Ketua dari masa ke masa (tampil di website)</h3>' + (bisa ? '<button class="btn btn-red" id="kt-add"><svg><use href="#i-plus"/></svg>Tambah</button>' : '') + '</div>' +
+      (L.length ? '<div class="table-wrap"><table class="tbl-cards"><thead><tr><th>Ke-</th><th>Foto</th><th>Nama</th><th>Periode</th><th>Website</th><th></th></tr></thead><tbody>' + L.map(function (k, i) {
+        return '<tr><td>' + (ROMAWI[i] || i + 1) + '</td><td><span class="kt-av"' + (k.foto ? ' style="background-image:url(\'' + esc(k.foto) + '\')"' : '') + '>' + (k.foto ? '' : '<svg><use href="#i-user"/></svg>') + '</span></td>' +
+          '<td><strong>' + esc(k.nama) + '</strong>' + (k.keterangan ? '<span class="sub-line">' + esc(k.keterangan) + '</span>' : '') + '</td>' +
+          '<td class="nowrap">' + esc(k.mulai) + ' – ' + (k.selesai ? esc(k.selesai) : '<span class="badge">sekarang</span>') + '</td><td>' + (k.tampil ? 'Tampil' : '<span class="badge gray">Disembunyikan</span>') + '</td>' +
+          '<td>' + (bisa ? '<div class="actions"><button class="act" data-e="' + esc(k.id) + '" title="Ubah"><svg><use href="#i-edit"/></svg></button><button class="act red" data-d="' + esc(k.id) + '" title="Hapus"><svg><use href="#i-trash"/></svg></button></div>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="empty">Belum ada data. Bagian "Ketua dari Masa ke Masa" di website disembunyikan sampai data diisi.</p>') +
+      '<div class="note" style="margin-top:14px">Urutan otomatis mengikuti tahun mulai. Kosongkan <b>tahun selesai</b> untuk ketua yang sedang menjabat; ia akan diberi label "Ketua saat ini". Foto otomatis dipotong persegi, jadi gunakan foto dengan wajah di tengah. Pastikan yang bersangkutan setuju foto dan namanya tampil di website.</div></div>';
+    function form(k) {
+      k = k || { tampil: true };
+      modal({ title: k.id ? 'Ubah data ketua' : 'Tambah ketua', body: '<form novalidate>' +
+        '<label class="fld"><span>Nama</span><input name="nama" maxlength="80" value="' + esc(k.nama || '') + '"></label>' +
+        '<div class="grid g2"><label class="fld"><span>Tahun mulai</span><input name="mulai" inputmode="numeric" maxlength="4" placeholder="2016" value="' + esc(k.mulai || '') + '"></label>' +
+        '<label class="fld"><span>Tahun selesai</span><input name="selesai" inputmode="numeric" maxlength="4" placeholder="kosongkan bila masih menjabat" value="' + esc(k.selesai || '') + '"></label></div>' +
+        '<label class="fld"><span>Keterangan singkat <small class="muted">(opsional)</small></span><input name="keterangan" maxlength="160" placeholder="Contoh: merintis pertemuan rutin dan kas anggota" value="' + esc(k.keterangan || '') + '"></label>' +
+        '<label class="fld"><span>Foto <small class="muted">(opsional, wajah di tengah)</small></span><input type="file" name="foto" accept="image/*">' + (k.foto ? '<small class="hint"><a href="' + esc(k.foto) + '" target="_blank" rel="noopener">Lihat foto saat ini</a> &middot; <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" name="hapusFoto"> hapus foto</label></small>' : '') + '</label>' +
+        '<label class="fld chk"><input type="checkbox" name="tampil"' + (k.tampil ? ' checked' : '') + '> Tampilkan di website</label><div class="form-err"></div></form>',
+        buttons: [{ label: 'Batal', cls: 'btn-ghost' }, { label: 'Simpan', cls: 'btn-primary', onClick: function (root) {
+          var f = $('form', root), err = $('.form-err', root);
+          if (!f.nama.value.trim() || !f.mulai.value.trim()) { err.textContent = 'Nama dan tahun mulai wajib diisi.'; return false; }
+          return readFile(f.foto.files[0], 600, true, true).then(function (foto) {
+            return api('apiSimpanKetua', { id: k.id, nama: f.nama.value, mulai: f.mulai.value, selesai: f.selesai.value, keterangan: f.keterangan.value, tampil: f.tampil.checked, foto: foto, hapusFoto: !!(f.hapusFoto && f.hapusFoto.checked) });
+          }).then(function () { toast('Tersimpan.'); go('organisasi', 'ketua'); }, function (e) { err.textContent = cleanMsg(e); return false; });
+        } }] });
+    }
+    if ($('#kt-add')) $('#kt-add').onclick = function () { form(null); };
+    $$('[data-e]', box).forEach(function (b) { b.onclick = function () { form(L.filter(function (x) { return x.id === b.dataset.e; })[0]); }; });
+    $$('[data-d]', box).forEach(function (b) { b.onclick = function () {
+      confirmDialog('Hapus data ketua?', '<p>Data dan fotonya tidak lagi tampil di website.</p>', 'Hapus', true).then(function (ok) {
+        if (ok) return api('apiHapusKonten', 'ketua', b.dataset.d).then(function () { toast('Dihapus.'); go('organisasi', 'ketua'); });
+      }).catch(function (e) { toast(cleanMsg(e), true); });
+    }; });
   });
 }
 
