@@ -317,6 +317,30 @@ a.ct:hover{border-color:var(--navy);box-shadow:var(--shadow)}
 @media (max-width:1060px){.kontak-grid{grid-template-columns:1fr}.peta{min-height:320px}}
 @media (max-width:720px){.kontak-grid .contact{grid-template-columns:1fr}.org{gap:26px}.org-row{gap:10px}.org-row+.org-row:before{top:-26px;height:26px}.org-n,.org-n.top{width:100%;max-width:320px;display:grid;grid-template-columns:auto 1fr;text-align:left;column-gap:14px;align-items:center;padding:14px 16px}.org-n .av,.org-n.top .av{grid-row:span 2;margin:0;width:46px;height:46px;font-size:16px}.org-row.inti .org-n{width:calc(50% - 5px);display:block;text-align:center;padding:14px 10px}.org-row.inti .org-n .av{margin:0 auto 8px;width:40px;height:40px}.org-n b{font-size:15px;white-space:normal}.org-n,.org-n.top{min-width:0}.org-units{grid-template-columns:1fr;padding-top:18px}
   .foot .foot-in{padding-top:112px}}
+/* Ketua dari masa ke masa */
+.kt-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:18px;overflow-x:auto;padding:24px 4px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.kt-track:before{content:"";position:absolute;left:0;right:0;top:102px;height:3px;background:linear-gradient(90deg,var(--navy-50),var(--navy),var(--merah));border-radius:3px}
+.kt{position:relative;text-align:center;scroll-snap-align:start;padding-top:8px}
+.kt-ph{width:150px;height:150px;margin:0 auto;border-radius:50%;padding:5px;background:#fff;box-shadow:0 8px 24px rgba(11,52,120,.18);position:relative;z-index:1}
+.kt-ph div{width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#dfe6f3,#b9c6de) center/cover;display:grid;place-items:center;color:#8395b8;overflow:hidden}
+.kt-ph div svg{width:62%;height:62%}
+.kt-per{display:inline-block;margin:-16px auto 0;position:relative;z-index:2;background:var(--navy);color:#fff;font:700 13px var(--head);padding:6px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(11,52,120,.25)}
+.kt h4{font:800 17px/1.3 var(--head);color:var(--ink);margin:12px 0 2px}
+.kt small{display:block;color:var(--merah);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.kt p{margin:8px auto 0;max-width:230px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.kt.now .kt-ph{background:linear-gradient(135deg,var(--merah),#f5b800)}
+.kt.now .kt-per{background:var(--merah)}
+.kt.now:after{content:"Ketua saat ini";position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#f5b800;color:#4a3d00;font:800 10.5px var(--head);text-transform:uppercase;letter-spacing:.04em;padding:4px 9px;border-radius:999px;z-index:3}
+@media (max-width:720px){
+  .kt-track{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;padding:0 0 0 8px;gap:0}
+  .kt-track:before{left:52px;right:auto;top:10px;bottom:10px;width:3px;height:auto;background:linear-gradient(180deg,var(--navy-50),var(--navy),var(--merah))}
+  .kt{display:grid;grid-template-columns:92px 1fr;column-gap:16px;text-align:left;align-items:center;padding:12px 0}
+  .kt-ph{width:88px;height:88px;padding:4px;grid-row:span 4}
+  .kt-per{margin:0;justify-self:start;font-size:12px;padding:4px 11px}
+  .kt h4{margin:6px 0 0;font-size:16px}.kt small{font-size:11px;margin-top:6px}
+  .kt p{margin:4px 0 0;max-width:none;grid-column:2}
+  .kt.now:after{left:auto;right:0;top:12px;transform:none}
+}
 @media (max-width:1400px){.menu a svg{display:none}}
 @media (max-width:1240px){.login-link{display:none}.menu a{padding:8px 9px}}
 @media (max-width:1060px){
@@ -509,6 +533,13 @@ a.ct:hover{border-color:var(--navy);box-shadow:var(--shadow)}
     </div>
   </section>
 
+  <section class="sec" id="ketua" hidden>
+    <div class="wrap">
+      <div class="sec-h"><div><p class="eyebrow">Jejak Kepemimpinan</p><h2>Ketua dari Masa ke Masa</h2></div><p>Terima kasih kepada para ketua yang telah memimpin dan merawat <span data-t="singkatan">FKPK</span> dari periode ke periode.</p></div>
+      <div class="kt-track" id="kt-track"></div>
+    </div>
+  </section>
+
   <section class="sec" id="program">
     <div class="wrap">
       <div class="sec-h"><div><p class="eyebrow">Program Kerja</p><h2>Yang Kami Kerjakan</h2></div><p>Program rutin dan kegiatan pemuda untuk lingkungan Padukuhan Kukap yang aktif, produktif, dan berdaya guna.</p></div>
@@ -580,7 +611,7 @@ a.ct:hover{border-color:var(--navy);box-shadow:var(--shadow)}
   <div class="wrap foot-in">
     <div><a href="#beranda" class="brand"><svg><use href="#logo"/></svg><span><b data-t="singkatan">FKPK</b><small>Forum Komunikasi<br>Pemuda Kukap</small></span></a>
       <p style="margin:14px 0 0;font-size:14px;max-width:40ch" data-t="slogan"></p><div class="socials" id="socials"></div></div>
-    <div><h4>Menu</h4><ul><li><a href="#tentang">Tentang</a></li><li><a href="#filosofi">Filosofi Nama &amp; Logo</a></li><li><a href="#visi-misi">Visi &amp; Misi</a></li><li><a href="#struktur">Struktur Organisasi</a></li><li><a href="#kegiatan">Kegiatan</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#berita">Berita</a></li></ul></div>
+    <div><h4>Menu</h4><ul><li><a href="#tentang">Tentang</a></li><li><a href="#filosofi">Filosofi Nama &amp; Logo</a></li><li><a href="#visi-misi">Visi &amp; Misi</a></li><li><a href="#struktur">Struktur Organisasi</a></li><li><a href="#ketua">Ketua dari Masa ke Masa</a></li><li><a href="#kegiatan">Kegiatan</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#berita">Berita</a></li></ul></div>
     <div><h4>Organisasi</h4><ul><li><a href="#gabung" data-join>Gabung Anggota</a></li><li><a href="#kontak">Kontak</a></li><li><a href="dashboard.html">Login Pengurus</a></li></ul></div>
     <div class="copy"><span>&copy; <span id="tahun"></span> <span data-t="nama">Forum Komunikasi Pemuda Kukap</span>. Hak cipta dilindungi.</span><span data-t="alamat"></span></div>
   </div>
@@ -599,7 +630,7 @@ window.FKPK_CONFIG = {
     NAMA_ORGANISASI: 'Forum Komunikasi Pemuda Kukap', SINGKATAN: 'FKPK',
     SLOGAN: 'Bersama Pemuda, Membangun Kukap Lebih Baik.',
     DESKRIPSI: 'Forum Komunikasi Pemuda Kukap merupakan wadah silaturahmi, kolaborasi, kreativitas, dan pengembangan potensi pemuda Padukuhan Kukap untuk mewujudkan lingkungan yang aktif, produktif, dan berdaya guna bagi masyarakat.',
-    WILAYAH: 'Padukuhan Kukap', ALAMAT: 'Padukuhan Kukap',
+    WILAYAH: 'Padukuhan Kukap', ALAMAT: 'Jl. Laskar Jaya Kukap, Poncosari, Srandakan, Bantul, Yogyakarta 55762',
     VISI: 'Terwujudnya pemuda Kukap yang religius, nasionalis, kreatif, dan berdaya guna bagi masyarakat.',
     MISI: 'Mempererat silaturahmi dan komunikasi antarpemuda Padukuhan Kukap tanpa membedakan latar belakang.\nMenumbuhkan sikap religius dan jiwa nasionalisme dalam kehidupan bermasyarakat.\nMengembangkan kreativitas, potensi, dan prestasi pemuda melalui kegiatan yang positif.\nBerperan aktif dalam kegiatan sosial, keagamaan, dan pembangunan lingkungan Padukuhan Kukap.\nMengelola organisasi secara tertib, terbuka, dan bertanggung jawab.',
     WHATSAPP: '08985494998', INSTAGRAM: 'fkpk_kukap', TIKTOK: 'fkpk.kukap_', EMAIL: 'forkom.pemudakukap@gmail.com',
@@ -627,7 +658,7 @@ function lines(s) { return String(s || '').split(/\n+/).map(function (x) { retur
 function svg(id) { return '<svg><use href="#' + id + '"/></svg>'; }
 function bg(u) { return u ? "background-image:url('" + esc(u) + "')" : ''; }
 
-var D = { profil: {}, pengurus: [], agenda: [], kegiatan: [], galeri: [], berita: [], statistik: null, kas: null };
+var D = { profil: {}, pengurus: [], ketua: [], agenda: [], kegiatan: [], galeri: [], berita: [], statistik: null, kas: null };
 
 function profil() { var p = {}; Object.keys(cfg.bawaan || {}).forEach(function (k) { p[k] = cfg.bawaan[k]; }); Object.keys(D.profil || {}).forEach(function (k) { if (String(D.profil[k] || '').trim()) p[k] = D.profil[k]; }); return p; }
 
@@ -675,6 +706,7 @@ function renderAbout(p) {
   if (D.statistik && D.statistik.anggotaAktif) sk.push(['Anggota aktif', D.statistik.anggotaAktif + ' orang']);
   $('#board-list').innerHTML = sk.filter(function (x) { return String(x[1] || '').trim(); }).map(function (x) { return '<li><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></li>'; }).join('');
   renderStruktur();
+  renderKetua();
 }
 
 function renderVM(p) {
@@ -796,6 +828,19 @@ function renderStruktur() {
     return '<div class="org-g"><h4>' + esc(u.nama) + '</h4><ul>' + u.isi.map(function (o) { return '<li><span class="rl' + (o.u < 2 ? ' k' : '') + '">' + esc(o.peran) + '</span><b>' + nm(o.nama) + '</b></li>'; }).join('') + '</ul></div>';
   }).join('') + '</div></div>');
   $('#org').innerHTML = baris.join('');
+}
+
+var ROMAWI = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
+function renderKetua() {
+  var L = (D.ketua || []).slice();
+  $('#ketua').hidden = !L.length;
+  if (!L.length) return;
+  $('#kt-track').innerHTML = L.map(function (k, i) {
+    var now = !k.selesai, foto = k.foto && /^https:\/\//.test(k.foto) ? k.foto : '';
+    return '<div class="kt' + (now ? ' now' : '') + '"><div class="kt-ph"><div' + (foto ? ' style="background-image:url(\'' + esc(foto) + '\')"' : '') + '>' + (foto ? '' : svg('i-user')) + '</div></div>' +
+      '<span class="kt-per">' + esc(k.mulai) + ' – ' + (now ? 'sekarang' : esc(k.selesai)) + '</span><small>Ketua ' + (ROMAWI[i] || i + 1) + '</small><h4>' + esc(k.nama) + '</h4>' + (k.keterangan ? '<p>' + esc(k.keterangan) + '</p>' : '') + '</div>';
+  }).join('');
+  if (L.length > 5 && window.innerWidth > 720) { var t = $('#kt-track'); t.scrollLeft = t.scrollWidth; }
 }
 
 function petaSrc(v) {
