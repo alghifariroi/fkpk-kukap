@@ -164,6 +164,13 @@ svg{width:22px;height:22px;flex:none}
 .ev-bd p{margin:0;font-size:14px;color:var(--ink2)}
 .empty-box{background:#fff;border:1px dashed var(--line);border-radius:var(--r);padding:34px;text-align:center;color:var(--ink3)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.g-tahun{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.g-tahun span{font:700 13px var(--head);color:var(--ink3);margin-right:4px}
+.g-tahun button{border:0;background:#eef2fa;color:var(--navy);padding:7px 14px;border-radius:10px;font:700 14px var(--head);cursor:pointer}
+.g-tahun button.on{background:var(--navy);color:#fff}
+.g-more{text-align:center;margin-top:20px}
+.g-more button{border:2px solid var(--navy);background:none;color:var(--navy);font:700 14.5px var(--font);padding:9px 20px;border-radius:999px;cursor:pointer}
+.g-more button:hover{background:var(--navy);color:#fff}
 .filters button{border:1.5px solid var(--line);background:#fff;padding:7px 15px;border-radius:999px;font:600 13.5px var(--font);color:var(--ink2);cursor:pointer}
 .filters button.on{border-color:var(--merah);background:var(--merah);color:#fff}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -217,11 +224,12 @@ a.ct:hover{border-color:var(--navy);box-shadow:var(--shadow)}
 .ct b{display:block;font-size:15px;word-break:break-word}
 .foot{background:var(--navy-d);color:#c9d6f0;position:relative;overflow:hidden;margin-top:0}
 .foot:before{content:"";position:absolute;left:-10%;right:-10%;top:-40px;height:70px;background:var(--merah);transform:rotate(-2deg);box-shadow:0 10px 0 #fff}
-.foot-in{position:relative;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;padding-top:80px;padding-bottom:28px}
+.foot-in{position:relative;display:grid;grid-template-columns:1.2fr 1.6fr .8fr;gap:32px;padding-top:80px;padding-bottom:28px}
 .foot .brand{color:#fff}.foot .brand small{color:#c9d6f0}
 .foot .brand svg{background:#fff;border-radius:50%;padding:2px}
 .foot h4{color:#fff;font:700 15px var(--head);margin:0 0 12px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot ul.dua{display:block;columns:2;column-gap:28px}.foot ul.dua li{break-inside:avoid;margin-bottom:8px;line-height:1.4}
 .foot a{color:#c9d6f0;text-decoration:none;font-size:14px}.foot a:hover{color:#fff}
 .socials{display:flex;gap:10px;margin-top:14px}
 .socials a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff}
@@ -555,7 +563,7 @@ a.ct:hover{border-color:var(--navy);box-shadow:var(--shadow)}
   .events{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
   .kas-band{grid-template-columns:1fr 1fr}
-  .foot-in{grid-template-columns:1fr 1fr}
+  .foot-in{grid-template-columns:1.6fr 1fr}.foot-in>div:first-child{grid-column:1/-1}
 }
 @media (max-width:720px){
   .wrap{padding:0 16px}
@@ -579,7 +587,7 @@ a.ct:hover{border-color:var(--navy);box-shadow:var(--shadow)}
   .g2,.g3{grid-template-columns:1fr}
   .form,.join-info{padding:22px}
   .kas-band{grid-template-columns:1fr}
-  .foot-in{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr;gap:26px}.foot ul.dua{column-gap:16px}
   .modal article{padding:20px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -799,8 +807,10 @@ a.ct:hover{border-color:var(--navy);box-shadow:var(--shadow)}
   <section class="sec alt" id="galeri">
     <div class="wrap">
       <div class="sec-h"><div><p class="eyebrow">Galeri</p><h2>Dokumentasi Kegiatan</h2></div><p>Foto dan video kegiatan pemuda Kukap.</p></div>
+      <div class="g-tahun" id="g-tahun"></div>
       <div class="filters" id="g-filter"></div>
       <div class="gallery" id="gallery"></div>
+      <div class="g-more" id="g-more" hidden><button type="button">Tampilkan lebih banyak</button></div>
     </div>
   </section>
 
@@ -890,7 +900,7 @@ a.ct:hover{border-color:var(--navy);box-shadow:var(--shadow)}
   <div class="wrap foot-in">
     <div><a href="#beranda" class="brand"><svg><use href="#logo"/></svg><span><b data-t="singkatan">FKPK</b><small>Forum Komunikasi<br>Pemuda Kukap</small></span></a>
       <p style="margin:14px 0 0;font-size:14px;max-width:40ch" data-t="slogan"></p><div class="socials" id="socials"></div></div>
-    <div><h4>Menu</h4><ul><li><a href="#tentang">Tentang</a></li><li><a href="#filosofi">Filosofi Nama &amp; Logo</a></li><li><a href="#visi-misi">Visi &amp; Misi</a></li><li><a href="#struktur">Struktur Organisasi</a></li><li><a href="#ketua">Ketua dari Masa ke Masa</a></li><li><a href="#sinom">Layanan Sinom</a></li><li><a href="#sewa">Persewaan Alat Prasmanan</a></li><li><a href="#prestasi">Prestasi</a></li><li><a href="#kegiatan">Kegiatan</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#berita">Berita</a></li><li><a href="#tabungan">Cek Tabungan</a></li><li><a href="#saran">Kotak Saran</a></li></ul></div>
+    <div><h4>Menu</h4><ul class="dua"><li><a href="#tentang">Tentang</a></li><li><a href="#filosofi">Filosofi Nama &amp; Logo</a></li><li><a href="#visi-misi">Visi &amp; Misi</a></li><li><a href="#struktur">Struktur Organisasi</a></li><li><a href="#ketua">Ketua dari Masa ke Masa</a></li><li><a href="#sinom">Layanan Sinom</a></li><li><a href="#sewa">Persewaan Alat Prasmanan</a></li><li><a href="#prestasi">Prestasi</a></li><li><a href="#kegiatan">Kegiatan</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#berita">Berita</a></li><li><a href="#tabungan">Cek Tabungan</a></li><li><a href="#saran">Kotak Saran</a></li></ul></div>
     <div><h4>Organisasi</h4><ul><li><a href="#gabung" data-join>Gabung Anggota</a></li><li><a href="#kontak">Kontak</a></li><li><a href="dashboard.html">Login Pengurus</a></li></ul></div>
     <div class="copy"><span>&copy; <span id="tahun"></span> <span data-t="nama">Forum Komunikasi Pemuda Kukap</span>. Hak cipta dilindungi.</span><span data-t="alamat"></span></div>
   </div>
@@ -1028,14 +1038,24 @@ function renderEvents() {
 }
 $$('#ev-tabs button').forEach(function (b) { b.onclick = function () { evTab = b.dataset.t; renderEvents(); }; });
 
-var gCat = '';
+var gCat = '', gTahun = '', gBatas = 24;
 function renderGallery() {
   var g = D.galeri;
   $('#galeri').hidden = !g.length; $('#nav-galeri').hidden = !g.length;
-  var cats = g.map(function (x) { return x.kategori; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+  /* pilihan tahun: bawaannya tahun terbaru yang punya foto */
+  var tahun = g.map(function (x) { return String(x.tanggal || '').slice(0, 4); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).sort().reverse();
+  if (tahun.indexOf(gTahun) < 0) gTahun = tahun[0] || '';
+  $('#g-tahun').innerHTML = tahun.length > 1 ? '<span>Tahun</span>' + tahun.map(function (t) { var n = g.filter(function (x) { return String(x.tanggal).slice(0, 4) === t; }).length; return '<button data-t="' + t + '" class="' + (t === gTahun ? 'on' : '') + '">' + t + ' (' + n + ')</button>'; }).join('') : '';
+  $$('#g-tahun button').forEach(function (b) { b.onclick = function () { gTahun = b.dataset.t; gCat = ''; gBatas = 24; renderGallery(); }; });
+  var gt = g.filter(function (x) { return !gTahun || String(x.tanggal).slice(0, 4) === gTahun; });
+  var cats = gt.map(function (x) { return x.kategori; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+  if (gCat && cats.indexOf(gCat) < 0) gCat = '';
   $('#g-filter').innerHTML = cats.length > 1 ? ['<button data-c="" class="' + (!gCat ? 'on' : '') + '">Semua</button>'].concat(cats.map(function (c) { return '<button data-c="' + esc(c) + '" class="' + (gCat === c ? 'on' : '') + '">' + esc(c) + '</button>'; })).join('') : '';
-  $$('#g-filter button').forEach(function (b) { b.onclick = function () { gCat = b.dataset.c; renderGallery(); }; });
-  var list = g.filter(function (x) { return !gCat || x.kategori === gCat; });
+  $$('#g-filter button').forEach(function (b) { b.onclick = function () { gCat = b.dataset.c; gBatas = 24; renderGallery(); }; });
+  var semua = gt.filter(function (x) { return !gCat || x.kategori === gCat; }), list = semua.slice(0, gBatas);
+  $('#g-more').hidden = semua.length <= list.length;
+  $('#g-more button').textContent = 'Tampilkan lebih banyak (' + (semua.length - list.length) + ' lagi)';
+  $('#g-more button').onclick = function () { gBatas += 24; renderGallery(); };
   $('#gallery').innerHTML = list.map(function (x, i) {
     var img = x.youtube ? 'https://img.youtube.com/vi/' + x.youtube + '/hqdefault.jpg' : safeUrl(x.foto);
     return '<button class="gi" data-g="' + g.indexOf(x) + '" style="' + bg(img) + '" aria-label="' + esc(x.judul) + '">' + (x.youtube ? '<span class="play">' + svg('i-play') + '</span>' : '') + '<span>' + esc(x.judul) + '</span></button>';
